@@ -97,7 +97,7 @@ export default function ProductList({ showFilters, isMobile, onCloseFilters, res
           </div>
         </>
       ) : (
-        showFilters && filtersEl
+        <div className="side-wrap" aria-hidden={!showFilters} inert={!showFilters}>{filtersEl}</div>
       )}
       <main className="results">
         <div className="results-head">
