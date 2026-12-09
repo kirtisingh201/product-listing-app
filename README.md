@@ -1,4 +1,4 @@
-# ShopLite – Product Listing & Detail (Leegality Frontend Assessment)
+# ShopLite – Product Listing & Detail
 
 An Amazon-style product listing app built with React + React Router on top of the [DummyJSON Products API](https://dummyjson.com/docs/products).
 
