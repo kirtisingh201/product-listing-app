@@ -2,7 +2,8 @@
 
 An Amazon-style product listing app built with React + React Router on top of the [DummyJSON Products API](https://dummyjson.com/docs/products).
 
-**Demo:** _<add deployed link>_
+Demo: https://product-listing-app-dun.vercel.app/
+GitHub: https://github.com/kirtisingh201/product-listing-app
 
 ## Features
 - **Listing page** – filters on the left, product grid on the right, pagination at the bottom.
