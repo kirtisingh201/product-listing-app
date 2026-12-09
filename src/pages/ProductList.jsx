@@ -7,7 +7,8 @@ import Filters from '../components/Filters';
 import ProductCard from '../components/ProductCard';
 import Pagination from '../components/Pagination';
 import { SearchIcon } from '../components/Icons';
-import { Loader, ErrorBox, Empty } from '../components/Status';
+import { ErrorBox, Empty } from '../components/Status';
+import { Bone, GridSkeleton } from '../components/Skeleton';
 
 const PAGE_SIZE = 8; // 2 rows × 4 cards
 let savedScroll = 0; // listing scroll position, restored on Back
@@ -16,7 +17,7 @@ export default function ProductList({ showFilters, isMobile, onCloseFilters, res
   const [f, update] = useFilters();
   const navType = useNavigationType();
   const categories = useFetch(api.categories, []);
-  const products = useFetch((signal) => api.products(f.category, signal), [f.category]);
+  const products = useFetch(() => api.products(f.category), [f.category]);
 
   const ready = !products.loading && !products.error;
   const all = ready ? products.data?.products ?? [] : [];
@@ -101,7 +102,7 @@ export default function ProductList({ showFilters, isMobile, onCloseFilters, res
       <main className="results">
         <div className="results-head">
           <h2><SearchIcon size={20} weight={2.8} /> Filters</h2>
-          {ready && <span className="muted">{filtered.length} products</span>}
+          {ready ? <span className="muted">{filtered.length} products</span> : products.loading && <Bone w="5rem" h=".8rem" />}
           {hasFilters && (
             <button className="link" onClick={clearAll}>
               Clear all
@@ -109,7 +110,7 @@ export default function ProductList({ showFilters, isMobile, onCloseFilters, res
           )}
         </div>
 
-        {products.loading ? <Loader text="Loading products…" /> :
+        {products.loading ? <GridSkeleton count={PAGE_SIZE} /> :
          products.error === NOT_FOUND ? (
            <Empty>No products found for this category. <button className="link" onClick={clearAll}>Clear all</button></Empty>
          ) :

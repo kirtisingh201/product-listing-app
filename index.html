@@ -3,10 +3,36 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ShopLite</title>
+    <title>ShopLite – Product Listing</title>
+    <meta name="description" content="Browse products with category, price and brand filters, pagination and product details." />
+    <meta name="theme-color" content="#324457" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- Link preview (WhatsApp, LinkedIn, Slack, X) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="ShopLite" />
+    <meta property="og:title" content="ShopLite – Product Listing" />
+    <meta property="og:description" content="Browse products with category, price and brand filters, pagination and product details." />
+    <meta property="og:url" content="https://product-listing-app-dun.vercel.app/" />
+    <meta property="og:image" content="https://product-listing-app-dun.vercel.app/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="ShopLite product listing app preview" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="ShopLite – Product Listing" />
+    <meta name="twitter:description" content="Browse products with category, price and brand filters, pagination and product details." />
+    <meta name="twitter:image" content="https://product-listing-app-dun.vercel.app/og-image.png" />
+    <style>
+      /* Boot skeleton shown until React mounts */
+      body { margin: 0; background: #eceef1; }
+      .boot { width: min(1280px, 100% - 2.5rem); margin: 1.25rem auto; background: #fbfbfc; border-radius: 10px; box-shadow: 0 2px 12px rgb(0 0 0 / .08); }
+      .boot-top { height: 64px; background: #324457; border-radius: 10px 10px 0 0; }
+      .boot-main { height: calc(100vh - 64px - 2.5rem); background: linear-gradient(90deg, #fbfbfc 25%, #f1f2f4 37%, #fbfbfc 63%); background-size: 400% 100%; animation: boot 1.4s ease infinite; border-radius: 0 0 10px 10px; }
+      @keyframes boot { 0% { background-position: 100% 50%; } 100% { background-position: 0 50%; } }
+      @media (max-width: 768px) { .boot { width: 100%; margin: 0; border-radius: 0; } .boot-top { height: 56px; border-radius: 0; } .boot-main { height: calc(100vh - 56px); } }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><div class="boot" aria-label="Loading"><div class="boot-top"></div><div class="boot-main"></div></div></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

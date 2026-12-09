@@ -5,13 +5,14 @@ import { useFetch } from '../hooks/useFetch';
 import Rating from '../components/Rating';
 import ProductImage from '../components/ProductImage';
 import Pagination from '../components/Pagination';
-import { Loader, ErrorBox, Empty } from '../components/Status';
+import { ErrorBox, Empty } from '../components/Status';
+import { DetailSkeleton } from '../components/Skeleton';
 
 export default function ProductDetail() {
   const { id } = useParams();
   const navigate = useNavigate();
   const location = useLocation();
-  const { data: p, loading, error, retry } = useFetch((signal) => api.product(id, signal), [id]);
+  const { data: p, loading, error, retry } = useFetch(() => api.product(id), [id]);
   const [img, setImg] = useState(1);
 
   // New product: first image, top of page
@@ -24,7 +25,7 @@ export default function ProductDetail() {
   const goBack = () => (location.key !== 'default' ? navigate(-1) : navigate('/'));
   const back = <button className="btn back" onClick={goBack}>← Back</button>;
 
-  if (loading) return <div className="detail"><Loader text="Loading product…" /></div>;
+  if (loading) return <div className="detail"><DetailSkeleton back={back} /></div>;
   if (error === NOT_FOUND || (!error && !p?.title)) {
     return <div className="detail">{back}<Empty>Product not found. <Link to="/">Browse products</Link></Empty></div>;
   }

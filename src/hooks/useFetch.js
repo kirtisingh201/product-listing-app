@@ -1,19 +1,17 @@
 import { useEffect, useState } from 'react';
 
-// Fetches on deps change; aborts stale requests
+// Fetches on deps change; ignores stale results
 export function useFetch(fn, deps) {
   const [attempt, setAttempt] = useState(0);
   const key = JSON.stringify([...deps, attempt]);
   const [state, setState] = useState({ key: null, data: null, error: null });
 
   useEffect(() => {
-    const ctrl = new AbortController();
-    fn(ctrl.signal)
-      .then((data) => setState({ key, data, error: null }))
-      .catch((e) => {
-        if (e.name !== 'AbortError') setState({ key, data: null, error: e.message });
-      });
-    return () => ctrl.abort();
+    let active = true;
+    fn()
+      .then((data) => active && setState({ key, data, error: null }))
+      .catch((e) => active && setState({ key, data: null, error: e.message }));
+    return () => { active = false; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key]);
 

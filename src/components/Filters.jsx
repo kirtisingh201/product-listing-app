@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { SearchIcon } from './Icons';
+import { ListSkeleton } from './Skeleton';
 
 function PriceRange({ min, max, onApply }) {
   const [v, setV] = useState({ min, max });
@@ -72,11 +73,12 @@ export default function Filters({ filters, update, categories, brands, brandsLoa
       <div className="side-search">
         <SearchIcon size={17} />
         <input value={term} onChange={(e) => setTerm(e.target.value)} placeholder="Search..." aria-label="Search filter options" />
+        {term && <button type="button" className="clear-btn" onClick={() => setTerm('')} aria-label="Clear filter search">✕</button>}
       </div>
 
       <section>
         <h4>Categories</h4>
-        {categories.loading ? <p className="muted">Loading…</p> : categories.error ? (
+        {categories.loading ? <ListSkeleton /> : categories.error ? (
           <p className="hint">Couldn’t load categories. <button className="link" onClick={categories.retry}>Retry</button></p>
         ) : categoryItems.length ? (
           <CheckList items={categoryItems} isChecked={(v) => filters.category === v} onToggle={toggleCategory} expandAll={!!term} />
@@ -90,7 +92,7 @@ export default function Filters({ filters, update, categories, brands, brandsLoa
 
       <section>
         <h4>Brands</h4>
-        {brandsLoading ? <p className="muted">Loading…</p> : brandItems.length ? (
+        {brandsLoading ? <ListSkeleton /> : brandItems.length ? (
           <CheckList items={brandItems} isChecked={(v) => filters.brands.includes(v)} onToggle={toggleBrand} expandAll={!!term} />
         ) : <p className="muted">No brands available</p>}
       </section>

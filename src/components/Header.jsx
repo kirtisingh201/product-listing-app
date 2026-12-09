@@ -19,12 +19,23 @@ export default function Header({ onMenu, listSearch = '', resetKey }) {
     navigate(`/?${next}`, { replace: pathname === '/' });
   };
 
+  // Clear text; on listing also drop the search from URL
+  const clear = () => {
+    setQ('');
+    if (pathname !== '/' || !urlQ) return;
+    const next = new URLSearchParams(params);
+    next.delete('q');
+    next.delete('page');
+    navigate(`/?${next}`, { replace: true });
+  };
+
   return (
     <header className="topbar">
       <button className="icon-btn" onClick={onMenu} aria-label="Toggle filters"><MenuIcon /></button>
       <form className="top-search" onSubmit={submit} role="search">
         <SearchIcon size={20} weight={2.2} />
         <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search products..." aria-label="Search products" />
+        {q && <button type="button" className="clear-btn" onClick={clear} aria-label="Clear search">✕</button>}
       </form>
       <div className="top-icons">
         <span title="Cart"><CartIcon /></span>
