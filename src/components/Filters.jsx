@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { SearchIcon } from './Icons';
 import { ListSkeleton } from './Skeleton';
 
@@ -7,6 +7,18 @@ function PriceRange({ min, max, onApply }) {
   useEffect(() => setV({ min, max }), [min, max]); // sync with URL
 
   const invalid = v.min !== '' && v.max !== '' && +v.min > +v.max;
+  const changed = v.min !== min || v.max !== max;
+
+  const applyRef = useRef(onApply);
+  applyRef.current = onApply; // latest handler without restarting the timer
+
+  // Auto-apply 500ms after typing stops
+  useEffect(() => {
+    if (!changed || invalid) return;
+    const t = setTimeout(() => applyRef.current(v), 500);
+    return () => clearTimeout(t);
+  }, [v, changed, invalid]);
+
   const field = (key, label) => (
     <input
       type="number" min="0" placeholder={label} aria-label={`${label} price`}
